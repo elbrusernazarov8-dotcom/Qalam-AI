@@ -1,0 +1,163 @@
+/* Kiberpunk uslubidagi asosiy fon va neon effektlar */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  background-color: #0f0e17;
+  color: #fffffe;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 16px;
+}
+
+.studio-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 0, 128, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s ease-in-out;
+}
+
+h1 { margin: 0 0 8px; }
+
+.input-group { display: flex; flex-direction: column; gap: 12px; }
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  font-size: 16px; /* iPhone'da avtomatik zoom bo'lmasligi uchun */
+  color: #fffffe;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 0, 128, 0.3);
+  border-radius: 8px;
+}
+
+textarea { resize: vertical; }
+
+input:focus, textarea:focus { outline: 2px solid #ff007f; outline-offset: 1px; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+.link-button { background: none; border: none; color: #ff7ac0; font: inherit; cursor: pointer; padding: 8px; }
+
+/* Tugmalar uchun neon porlash animatsiyasi */
+.neon-button {
+  background: linear-gradient(135deg, #ff007f 0%, #7928ca 100%);
+  border: none;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.neon-button.ghost { background: transparent; border: 1px solid #ff007f; }
+
+@media (hover: hover) {
+  .neon-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+  }
+}
+
+.neon-button:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: 0 0 14px rgba(255, 0, 127, 0.6);
+}
+
+.neon-button:focus-visible { outline: 2px solid #fffffe; outline-offset: 3px; }
+
+.neon-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#statusText { min-height: 1.4em; overflow-wrap: anywhere; }
+#statusText.error { color: #ff6b8a; }
+
+#resultContainer video {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  border-radius: 12px;
+  background: #000;
+}
+
+#resultContainer a { display: block; text-align: center; margin-top: 12px; color: #ff7ac0; }
+
+/* ===== AI Chat Pro, Prompt, tillar ===== */
+.headrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.headrow h1 { overflow-wrap: anywhere; }
+input[type="checkbox"] { width: auto; margin: 0; accent-color: #ff007f; }
+.small { margin: 0; min-height: 1.2em; font-size: 14px; color: #ffa8cc; overflow-wrap: anywhere; }
+.small.error { color: #ff6b8a; }
+
+.tabs { display: flex; gap: 6px; }
+.tab, .chip {
+  flex: 1; padding: 10px 8px; font: inherit; font-size: 14px; color: #fffffe; cursor: pointer;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 0, 128, 0.25); border-radius: 8px;
+}
+.tab.active, .chip.active { background: linear-gradient(135deg, #ff007f 0%, #7928ca 100%); border-color: transparent; font-weight: 600; }
+.seg { display: flex; gap: 6px; }
+
+.chat-log {
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 160px; max-height: 55vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 4px 2px;
+}
+.chat-log .empty { margin: auto; text-align: center; color: #b9b6c9; font-size: 14px; }
+.msg { display: flex; max-width: 100%; }
+.msg.user { justify-content: flex-end; }
+.bubble {
+  max-width: 88%; padding: 10px 12px; border-radius: 12px 12px 4px 12px; white-space: pre-wrap;
+  overflow-wrap: anywhere; background: linear-gradient(135deg, rgba(255,0,127,.35), rgba(121,40,202,.35));
+}
+.card {
+  width: 100%; min-width: 0; padding: 10px 12px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 0, 128, 0.2);
+}
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; color: #b9b6c9; }
+.badge { padding: 2px 8px; border-radius: 999px; background: rgba(121, 40, 202, 0.45); color: #fff; }
+.pro { color: #ff7ac0; font-size: 12px; }
+.copy {
+  font: inherit; font-size: 12px; color: #ff9ccf; background: none; cursor: pointer;
+  border: 1px solid rgba(255, 0, 128, 0.35); border-radius: 6px; padding: 4px 10px; min-height: 28px;
+}
+.txt { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; margin: 4px 0; }
+.thinking { color: #b9b6c9; font-style: italic; }
+.code { margin: 8px 0; border-radius: 8px; background: #08070f; border: 1px solid rgba(255,255,255,.1); overflow: hidden; }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; font-size: 12px; color: #b9b6c9; background: rgba(255,255,255,.05); }
+.code pre { margin: 0; padding: 10px; overflow-x: auto; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+
+.chat-input { display: flex; gap: 8px; align-items: stretch; }
+.chat-input textarea { flex: 1; min-width: 0; }
+.chat-input .neon-button { padding: 8px 14px; }
+.deep { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+
+.pe-field { margin: 6px 0; overflow-wrap: anywhere; }
+.pe-field b { display: block; font-size: 12px; color: #b9b6c9; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.pe-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pe-tips { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+
+@media (min-width: 768px) {
+  .studio-container { max-width: 760px; }
+  .chat-log { max-height: 60vh; }
+}
+
+/* ===== Chatda markdown, admin ===== */
+a.link-button { text-decoration: none; display: inline-block; }
+.md-h { font-weight: 700; margin: 10px 0 4px; line-height: 1.3; overflow-wrap: anywhere; }
+.md-h1 { font-size: 1.2em; }
+.md-h2 { font-size: 1.1em; }
+.md-h3 { font-size: 1em; color: #ffa8cc; }
+.card-body ul, .card-body ol { margin: 4px 0; padding-left: 22px; overflow-wrap: anywhere; line-height: 1.5; }
+.card-body code.inline { padding: 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); font: 0.9em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+#aCard { margin-top: 6px; }
+#aCard .chat-input { margin-top: 8px; }

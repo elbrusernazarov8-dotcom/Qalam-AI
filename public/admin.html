@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Qalam AI Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="studio-container">
+        <div class="headrow">
+            <h1>Admin</h1>
+            <a class="link-button" href="/">Bosh sahifa</a>
+        </div>
+        <p id="adminStats" class="small"></p>
+
+        <div id="adminLogin" class="input-group" hidden>
+            <p>Avval bosh sahifada admin hisobi bilan kiring, keyin shu sahifani qayta oching.</p>
+        </div>
+
+        <div id="adminPanel" class="input-group" hidden>
+            <input id="aEmail" type="email" placeholder="Foydalanuvchi emaili" autocomplete="off">
+            <button id="aFind" type="button" class="neon-button">Topish</button>
+            <p id="aStatus" class="small" role="status"></p>
+
+            <div id="aCard" class="card" hidden>
+                <div class="pe-field"><b>Email</b><div id="aUEmail"></div></div>
+                <div class="pe-field"><b>Pro</b><div id="aUPro"></div></div>
+                <div class="pe-field"><b>Kredit</b><div id="aUCredits"></div></div>
+                <div class="pe-field"><b>Bugungi chat</b><div id="aUChat"></div></div>
+
+                <div class="pe-actions">
+                    <button type="button" class="neon-button" data-days="30">Pro +30 kun</button>
+                    <button type="button" class="neon-button" data-days="365">Pro +365 kun</button>
+                    <button type="button" class="neon-button ghost" id="aRevoke">Pro bekor</button>
+                </div>
+                <div class="chat-input">
+                    <input id="aCredits" type="number" min="1" max="1000000" placeholder="Kredit qo'shish">
+                    <button id="aAddCredits" type="button" class="neon-button">Qo'shish</button>
+                </div>
+                <div class="chat-input">
+                    <input id="aPass" type="text" minlength="8" maxlength="72" placeholder="Yangi parol (8+ belgi)" autocomplete="off">
+                    <button id="aReset" type="button" class="neon-button ghost">Parolni tiklash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

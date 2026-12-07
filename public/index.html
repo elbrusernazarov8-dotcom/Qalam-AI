@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qalam AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="studio-container">
+        <div class="headrow">
+            <h1>Qalam AI</h1>
+            <button id="langBtn" type="button" class="link-button" aria-label="Til / Til">UZ</button>
+        </div>
+        <p data-i="subtitle">Kiberpunk uslubidagi qisqa metrajli (9:16) videolarni sun'iy intellekt yordamida yarating.</p>
+
+        <form id="authForm" class="input-group" hidden>
+            <input id="emailInput" type="email" placeholder="Email" autocomplete="email" required>
+            <input id="passwordInput" type="password" data-i-ph="passPh" placeholder="Parol (kamida 8 belgi)" autocomplete="current-password" minlength="8" maxlength="72" required>
+            <button id="loginBtn" type="submit" class="neon-button" data-i="login">Kirish</button>
+            <button id="registerBtn" type="button" class="neon-button ghost" data-i="register">Ro'yxatdan o'tish</button>
+        </form>
+
+        <div id="studio" class="input-group" hidden>
+            <div class="topbar">
+                <span id="creditsText"></span>
+                <button id="logoutBtn" type="button" class="link-button" data-i="logout">Chiqish</button>
+            </div>
+
+            <div class="tabs" role="tablist">
+                <button type="button" class="tab active" data-tab="video" role="tab" data-i="tabVideo">Video</button>
+                <button type="button" class="tab" data-tab="chat" role="tab" data-i="tabChat">AI Chat Pro</button>
+                <button type="button" class="tab" data-tab="prompt" role="tab" data-i="tabPrompt">Prompt</button>
+            </div>
+
+            <section id="tab-video" class="input-group">
+                <div id="durBox" class="seg" hidden></div>
+                <textarea id="promptInput" maxlength="2000" data-i-ph="videoPh" placeholder="Video uchun tavsif yozing (masalan: Cyberpunk street at night, neon lights...)" rows="4"></textarea>
+                <button id="generateBtn" type="button" class="neon-button">Videoni Yaratish</button>
+                <div id="resultContainer"></div>
+            </section>
+
+            <section id="tab-chat" class="input-group" hidden>
+                <div id="chatLog" class="chat-log" aria-live="polite"></div>
+                <p id="chatStatus" class="small" role="status"></p>
+                <label class="deep">
+                    <input type="checkbox" id="deepToggle">
+                    <span data-i="deep">Deep Thinking</span> <b class="pro">PRO</b>
+                </label>
+                <div class="chat-input">
+                    <textarea id="chatInput" rows="2" maxlength="8000" data-i-ph="chatPh" placeholder="Savolingizni yozing..."></textarea>
+                    <button id="sendBtn" type="button" class="neon-button" data-i="send">Yuborish</button>
+                </div>
+                <button id="clearChat" type="button" class="link-button" data-i="clear">Tozalash</button>
+            </section>
+
+            <section id="tab-prompt" class="input-group" hidden>
+                <div class="seg">
+                    <button type="button" class="chip active" data-kind="video" data-i="kindVideo">Video</button>
+                    <button type="button" class="chip" data-kind="image" data-i="kindImage">Rasm</button>
+                </div>
+                <textarea id="ideaInput" rows="3" maxlength="1500" data-i-ph="ideaPh" placeholder="G'oyangizni qisqa yozing"></textarea>
+                <button id="peBtn" type="button" class="neon-button" data-i="peMake">Prompt yaratish</button>
+                <p id="peStatus" class="small" role="status"></p>
+                <div id="peResult"></div>
+            </section>
+        </div>
+
+        <p id="statusText" role="status"></p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
